@@ -89,7 +89,7 @@ const AttendanceMain = () => {
     <div>
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '24px' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
-          <label style={{ fontWeight: 600, color: '#475569' }}>View Date:</label>
+          <label style={{ fontWeight: 600, color: 'rgba(255, 255, 255, 0.9)' }}>View Date:</label>
           <input 
             type="date" 
             className="form-input" 
@@ -176,7 +176,7 @@ const AttendanceMain = () => {
                 ))}
                 {attendance.length === 0 && (
                   <tr>
-                    <td colSpan="5" style={{ textAlign: 'center', padding: '24px', color: '#64748b' }}>No records for selected date.</td>
+                    <td colSpan="5" style={{ textAlign: 'center', padding: '24px', color: 'rgba(255, 255, 255, 0.7)' }}>No records for selected date.</td>
                   </tr>
                 )}
               </tbody>
@@ -242,7 +242,7 @@ const AttendanceMain = () => {
               <button className="btn-close" onClick={() => setShowManageEmployees(false)}><X size={24} /></button>
             </div>
             
-            <form onSubmit={handleAddEmployee} style={{ display: 'grid', gridTemplateColumns: '1fr 1fr auto', gap: '12px', alignItems: 'end', marginBottom: '24px', padding: '16px', backgroundColor: '#f8fafc', borderRadius: '8px' }}>
+            <form onSubmit={handleAddEmployee} style={{ display: 'grid', gridTemplateColumns: '1fr 1fr auto', gap: '12px', alignItems: 'end', marginBottom: '24px', padding: '16px', backgroundColor: 'rgba(0, 0, 0, 0.2)', borderRadius: '8px', border: '1px solid rgba(255,255,255,0.1)' }}>
               <div className="form-group" style={{ marginBottom: 0 }}>
                 <label className="form-label" style={{ fontSize: '0.85rem' }}>Name</label>
                 <input type="text" className="form-input" required value={newEmployee.name} onChange={e => setNewEmployee({...newEmployee, name: e.target.value})} />

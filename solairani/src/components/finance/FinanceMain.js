@@ -119,11 +119,11 @@ const FinanceMain = () => {
             <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px' }}>
               <div className="form-group">
                 <label className="form-label">Weight (kg)</label>
-                <input type="number" step="0.01" className="form-input" required value={formData.weight || ''} onChange={e => setFormData({...formData, weight: e.target.value})} />
+                <input type="number" step="any" className="form-input" required value={formData.weight || ''} onChange={e => setFormData({...formData, weight: e.target.value})} />
               </div>
               <div className="form-group">
                 <label className="form-label">Rate (₹/kg)</label>
-                <input type="number" step="0.01" className="form-input" required value={formData.rate || ''} onChange={e => setFormData({...formData, rate: e.target.value})} />
+                <input type="number" step="any" className="form-input" required value={formData.rate || ''} onChange={e => setFormData({...formData, rate: e.target.value})} />
               </div>
             </div>
             <div className="form-group">
@@ -149,7 +149,7 @@ const FinanceMain = () => {
             </div>
             <div className="form-group">
               <label className="form-label">Amount (₹)</label>
-              <input type="number" step="0.01" className="form-input" required value={formData.amount || ''} onChange={e => setFormData({...formData, amount: e.target.value})} />
+              <input type="number" step="any" className="form-input" required value={formData.amount || ''} onChange={e => setFormData({...formData, amount: e.target.value})} />
             </div>
             <div className="form-group">
               <label className="form-label">Description</label>
@@ -182,7 +182,7 @@ const FinanceMain = () => {
             </div>
             <div className="form-group">
               <label className="form-label">Amount (₹)</label>
-              <input type="number" step="0.01" className="form-input" required value={formData.amount || ''} onChange={e => setFormData({...formData, amount: e.target.value})} />
+              <input type="number" step="any" className="form-input" required value={formData.amount || ''} onChange={e => setFormData({...formData, amount: e.target.value})} />
             </div>
             <div className="form-group">
               <label className="form-label">Phone Number (Optional)</label>
@@ -211,7 +211,7 @@ const FinanceMain = () => {
             </div>
             <div className="form-group">
               <label className="form-label">Amount (₹)</label>
-              <input type="number" step="0.01" className="form-input" required value={formData.amount || ''} onChange={e => setFormData({...formData, amount: e.target.value})} />
+              <input type="number" step="any" className="form-input" required value={formData.amount || ''} onChange={e => setFormData({...formData, amount: e.target.value})} />
             </div>
             <div className="form-group">
               <label className="form-label">Description / Remarks</label>
@@ -367,7 +367,7 @@ const FinanceMain = () => {
                   (view === 'businessman' && businessmen.length === 0) ||
                   (view === 'labour' && labours.length === 0)) && (
                   <tr>
-                    <td colSpan="5" style={{ textAlign: 'center', padding: '24px', color: '#64748b' }}>
+                    <td colSpan="5" style={{ textAlign: 'center', padding: '24px', color: 'rgba(255, 255, 255, 0.7)' }}>
                       No records found. Add one on the left.
                     </td>
                   </tr>

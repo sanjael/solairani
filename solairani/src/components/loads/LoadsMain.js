@@ -125,11 +125,11 @@ const LoadsMain = () => {
         <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px' }}>
           <div className="form-group">
             <label className="form-label">Weight (kg)</label>
-            <input type="number" step="0.01" className="form-input" required value={formData.weight || ''} onChange={e => setFormData({...formData, weight: e.target.value})} />
+            <input type="number" step="any" className="form-input" required value={formData.weight || ''} onChange={e => setFormData({...formData, weight: e.target.value})} />
           </div>
           <div className="form-group">
             <label className="form-label">Rate (₹/kg)</label>
-            <input type="number" step="0.01" className="form-input" required value={formData.rate || ''} onChange={e => setFormData({...formData, rate: e.target.value})} />
+            <input type="number" step="any" className="form-input" required value={formData.rate || ''} onChange={e => setFormData({...formData, rate: e.target.value})} />
           </div>
         </div>
 
@@ -230,7 +230,7 @@ const LoadsMain = () => {
                 {((view === 'collection' && collections.length === 0) || 
                   (view === 'dispatch' && dispatches.length === 0)) && (
                   <tr>
-                    <td colSpan="6" style={{ textAlign: 'center', padding: '24px', color: '#64748b' }}>
+                    <td colSpan="6" style={{ textAlign: 'center', padding: '24px', color: 'rgba(255, 255, 255, 0.7)' }}>
                       No records found.
                     </td>
                   </tr>

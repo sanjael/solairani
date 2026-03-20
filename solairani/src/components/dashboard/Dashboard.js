@@ -18,13 +18,13 @@ const Dashboard = () => {
         </h2>
         
         <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: '32px', marginBottom: '48px' }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '12px', color: '#475569', fontSize: '1.15rem' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '12px', color: '#0f172a', fontSize: '1.15rem', fontWeight: 600 }}>
             <MapPin size={28} color="#f59e0b" />
             <span>Pattukottai Road</span>
           </div>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '12px', color: '#475569', fontSize: '1.25rem' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '12px', color: '#0f172a', fontSize: '1.25rem', fontWeight: 700 }}>
             <Phone size={28} color="#10b981" />
-            <span style={{ fontWeight: 600 }}>9976090376</span>
+            <span style={{ fontWeight: 800 }}>9976090376</span>
           </div>
         </div>
 

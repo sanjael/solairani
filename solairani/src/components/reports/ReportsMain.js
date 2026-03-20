@@ -46,11 +46,11 @@ const ReportsMain = () => {
             </div>
             <h3 style={{ margin: 0 }}>Category Report Generator</h3>
           </div>
-          <p style={{ color: '#64748b', marginBottom: '16px', fontSize: '0.9rem' }}>Generate a detailed report for a specific person or vehicle. Leave the name field blank to generate the report for <b>everyone/everything</b> in that category.</p>
+          <p style={{ color: 'rgba(255, 255, 255, 0.7)', marginBottom: '16px', fontSize: '0.9rem' }}>Generate a detailed report for a specific person or vehicle. Leave the name field blank to generate the report for <b>everyone/everything</b> in that category.</p>
           
           <form onSubmit={handleGenerateIndividual} style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
             <div>
-              <label style={{ fontSize: '0.85rem', color: '#475569', marginBottom: '4px', display: 'block', fontWeight: 500 }}>Person Type</label>
+              <label style={{ fontSize: '0.85rem', color: 'rgba(255, 255, 255, 0.9)', marginBottom: '4px', display: 'block', fontWeight: 500 }}>Person Type</label>
               <select className="form-input" value={reportType} onChange={e => setReportType(e.target.value)}>
                 <option value="Employee">Employee (Attendance)</option>
                 <option value="Businessman">Businessman</option>
@@ -59,7 +59,7 @@ const ReportsMain = () => {
               </select>
             </div>
             <div>
-              <label style={{ fontSize: '0.85rem', color: '#475569', marginBottom: '4px', display: 'block', fontWeight: 500 }}>
+              <label style={{ fontSize: '0.85rem', color: 'rgba(255, 255, 255, 0.9)', marginBottom: '4px', display: 'block', fontWeight: 500 }}>
                 {reportType === 'Loads' ? 'Vehicle Number (Leave blank for all)' : 'Person Name (Leave blank for all)'}
               </label>
               <input type="text" className="form-input" value={personName} onChange={e => setPersonName(e.target.value)} placeholder={reportType === 'Loads' ? "Enter vehicle number..." : "Type name exactly..."} />
