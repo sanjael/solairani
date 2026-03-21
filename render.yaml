@@ -5,6 +5,7 @@ services:
     rootDir: Solai/backend
     buildCommand: pip install -r requirements.txt
     startCommand: gunicorn app:app
+    pythonVersion: "3.10.0"
     envVars:
       - key: SECRET_KEY
         generateValue: true
