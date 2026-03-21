@@ -16,13 +16,30 @@ from email.mime.multipart import MIMEMultipart
 app = Flask(__name__)
 
 
+
+CORS(app, supports_credentials=True)
+
+@app.before_request
+def handle_preflight():
+    if request.method == "OPTIONS":
+        response = make_response()
+        response.headers.add("Access-Control-Allow-Origin", "https://solairani.vercel.app")
+        response.headers.add("Access-Control-Allow-Headers", "Content-Type,Authorization")
+        response.headers.add("Access-Control-Allow-Methods", "GET,POST,PUT,DELETE,OPTIONS")
+        return response
+    
+@app.after_request
+def after_request(response):
+    response.headers.add("Access-Control-Allow-Origin", "https://solairani.vercel.app")
+    response.headers.add("Access-Control-Allow-Headers", "Content-Type,Authorization")
+    response.headers.add("Access-Control-Allow-Methods", "GET,POST,PUT,DELETE,OPTIONS")
+    return response
+
 @app.route("/")
 def home():
     return "Solairani Backend Running 🚀"
 
 # ─── CORS Configuration ─────────────────────────────────────
-FRONTEND_URL = os.environ.get('FRONTEND_URL', 'https://solairani.vercel.app')
-CORS(app, resources={r"/*": {"origins": "*"}}, supports_credentials=True)
 # ─── Database Configuration ─────────────────────────────────
 # Uses DATABASE_URL environment variable in production (Railway will set this automatically).
 # Falls back to local MySQL for development.
