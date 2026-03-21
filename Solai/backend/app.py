@@ -15,6 +15,11 @@ from email.mime.multipart import MIMEMultipart
 
 app = Flask(__name__)
 
+
+@app.route("/")
+def home():
+    return "Solairani Backend Running 🚀"
+
 # ─── CORS Configuration ─────────────────────────────────────
 FRONTEND_URL = os.environ.get('FRONTEND_URL', 'https://solairani.vercel.app')
 CORS(app, resources={r"/api/*": {"origins": [FRONTEND_URL, "https://solairani.vercel.app", "http://localhost:3000"]}})
@@ -25,8 +30,7 @@ CORS(app, resources={r"/api/*": {"origins": [FRONTEND_URL, "https://solairani.ve
 DATABASE_URL = os.environ.get('DATABASE_URL')
 if not DATABASE_URL:
     # Local dev only — never commit real credentials
-    DATABASE_URL = 'mysql+pymysql://root:@localhost/solairani'
-app.config['SQLALCHEMY_DATABASE_URI'] = DATABASE_URL
+    raise Exception("❌ DATABASE_URL not set. Please configure it in Render.")
 app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
 # Secret key — must be set via environment variable in production
 app.config['SECRET_KEY'] = os.environ.get('SECRET_KEY', 'dev-only-change-in-production')
