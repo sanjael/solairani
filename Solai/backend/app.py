@@ -1,9 +1,11 @@
 import os
 import uuid
+import hashlib
 from flask import Flask, jsonify, request, make_response
 from flask_cors import CORS
 from flask_sqlalchemy import SQLAlchemy
 from werkzeug.security import generate_password_hash, check_password_hash
+from markupsafe import escape
 from datetime import datetime
 import smtplib
 from email.mime.text import MIMEText
@@ -12,19 +14,20 @@ from email.mime.multipart import MIMEMultipart
 app = Flask(__name__)
 
 # ─── CORS Configuration ─────────────────────────────────────
-CORS(app, resources={r"/*": {"origins": "*"}})
+FRONTEND_URL = os.environ.get('FRONTEND_URL', 'http://localhost:3000')
+CORS(app, resources={r"/api/*": {"origins": [FRONTEND_URL, "http://localhost:3000"]}})
 
 # ─── Database Configuration ─────────────────────────────────
 # Uses DATABASE_URL environment variable in production (Railway will set this automatically).
 # Falls back to local MySQL for development.
-DATABASE_URL = os.environ.get(
-    'DATABASE_URL',
-    'mysql+pymysql://root:san%402005@localhost/solairani'
-)
+DATABASE_URL = os.environ.get('DATABASE_URL')
+if not DATABASE_URL:
+    # Local dev only — never commit real credentials
+    DATABASE_URL = 'mysql+pymysql://root:@localhost/solairani'
 app.config['SQLALCHEMY_DATABASE_URI'] = DATABASE_URL
 app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
-# Secret key for signing auth tokens
-app.config['SECRET_KEY'] = os.environ.get('SECRET_KEY', 'solairani-dev-secret-key-change-in-production')
+# Secret key — must be set via environment variable in production
+app.config['SECRET_KEY'] = os.environ.get('SECRET_KEY', 'dev-only-change-in-production')
 
 db = SQLAlchemy(app)
 
@@ -76,7 +79,7 @@ class Expense(db.Model):
 
 class ScrapCollection(db.Model):
     id = db.Column(db.Integer, primary_key=True)
-    recorded_at = db.Column('datetime', db.DateTime, default=datetime.utcnow)
+    recorded_at = db.Column(db.DateTime, default=datetime.utcnow)
     vehicle_number = db.Column(db.String(50), nullable=False)
     driver_name = db.Column(db.String(100), nullable=True)
     scrap_type = db.Column(db.String(50), nullable=False)
@@ -90,7 +93,7 @@ class ScrapCollection(db.Model):
 
 class LoadDispatch(db.Model):
     id = db.Column(db.Integer, primary_key=True)
-    recorded_at = db.Column('datetime', db.DateTime, default=datetime.utcnow)
+    recorded_at = db.Column(db.DateTime, default=datetime.utcnow)
     vehicle_number = db.Column(db.String(50), nullable=False)
     destination = db.Column(db.String(100), nullable=False)
     scrap_type = db.Column(db.String(50), nullable=False)
@@ -140,18 +143,19 @@ def register():
     if User.query.filter_by(email=email).first():
         return jsonify({"error": "Email is already registered"}), 409
 
-    token = str(uuid.uuid4())
+    raw_token = str(uuid.uuid4())
+    token_hash = hashlib.sha256(raw_token.encode()).hexdigest()
     user = User(
         name=name,
         email=email,
         password_hash=generate_password_hash(password),
-        auth_token=token
+        auth_token=token_hash
     )
     db.session.add(user)
     db.session.commit()
     return jsonify({
         "message": "Registration successful",
-        "token": token,
+        "token": raw_token,
         "user": {"id": user.id, "name": user.name, "email": user.email}
     }), 201
 
@@ -169,29 +173,31 @@ def login():
         return jsonify({"error": "Invalid email or password"}), 401
 
     # Refresh token on each login
-    token = str(uuid.uuid4())
-    user.auth_token = token
+    raw_token = str(uuid.uuid4())
+    user.auth_token = hashlib.sha256(raw_token.encode()).hexdigest()
     db.session.commit()
     return jsonify({
         "message": "Login successful",
-        "token": token,
+        "token": raw_token,
         "user": {"id": user.id, "name": user.name, "email": user.email}
     })
 
 @app.route('/api/auth/me', methods=['GET'])
 def me():
-    token = request.headers.get('Authorization', '').replace('Bearer ', '')
-    if not token:
+    raw_token = request.headers.get('Authorization', '').replace('Bearer ', '')
+    if not raw_token:
         return jsonify({"error": "No token provided"}), 401
-    user = User.query.filter_by(auth_token=token).first()
+    token_hash = hashlib.sha256(raw_token.encode()).hexdigest()
+    user = User.query.filter_by(auth_token=token_hash).first()
     if not user:
         return jsonify({"error": "Invalid or expired token"}), 401
     return jsonify({"id": user.id, "name": user.name, "email": user.email})
 
 @app.route('/api/auth/logout', methods=['POST'])
 def logout():
-    token = request.headers.get('Authorization', '').replace('Bearer ', '')
-    user = User.query.filter_by(auth_token=token).first()
+    raw_token = request.headers.get('Authorization', '').replace('Bearer ', '')
+    token_hash = hashlib.sha256(raw_token.encode()).hexdigest()
+    user = User.query.filter_by(auth_token=token_hash).first()
     if user:
         user.auth_token = None
         db.session.commit()
@@ -509,8 +515,10 @@ def individual_report():
     html = "<html><head><title>Report Generator</title>"
     html += "<style>body{font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; padding:40px; color:#1e293b; line-height:1.6;} table{width:100%; border-collapse:collapse; margin-bottom:40px;} th,td{border:1px solid #e2e8f0; padding:12px; text-align:left;} th{background-color:#f8fafc;} h1{color:#0f172a; border-bottom:2px solid #3b82f6; padding-bottom:10px;}</style>"
     html += "</head><body>"
-    html += f"<h1>Solairani - {person_type} Report</h1>"
-    entity_display = "All Records" if is_all else name
+    safe_type = escape(person_type)
+    safe_name = escape(name)
+    html += f"<h1>Solairani - {safe_type} Report</h1>"
+    entity_display = "All Records" if is_all else safe_name
     html += f"<p><strong>Entity:</strong> {entity_display}<br><strong>Generated:</strong> {datetime.now().strftime('%d %b %Y, %H:%M:%S')}</p>"
     if person_type == 'Employee':
         if is_all:
@@ -571,10 +579,11 @@ def get_dashboard_stats():
 
 @app.route('/api/reports/email', methods=['POST'])
 def email_report():
-    token = request.headers.get('Authorization', '').replace('Bearer ', '')
-    if not token:
+    raw_token = request.headers.get('Authorization', '').replace('Bearer ', '')
+    if not raw_token:
         return jsonify({"error": "No token provided"}), 401
-    user = User.query.filter_by(auth_token=token).first()
+    token_hash = hashlib.sha256(raw_token.encode()).hexdigest()
+    user = User.query.filter_by(auth_token=token_hash).first()
     if not user:
         return jsonify({"error": "Invalid token"}), 401
 
@@ -591,8 +600,10 @@ def email_report():
     html = "<html><head><title>Report</title>"
     html += "<style>body{font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; padding:20px; color:#1e293b; line-height:1.6;} table{width:100%; border-collapse:collapse; margin-bottom:40px;} th,td{border:1px solid #e2e8f0; padding:12px; text-align:left;} th{background-color:#f8fafc;} h1{color:#0f172a; border-bottom:2px solid #3b82f6; padding-bottom:10px;}</style>"
     html += "</head><body>"
-    html += f"<h1>Solairani - {person_type} Report</h1>"
-    entity_display = "All Records" if is_all else name
+    safe_type = escape(person_type)
+    safe_name = escape(name)
+    html += f"<h1>Solairani - {safe_type} Report</h1>"
+    entity_display = "All Records" if is_all else safe_name
     html += f"<p><strong>Entity:</strong> {entity_display}<br><strong>Generated:</strong> {datetime.now().strftime('%d %b %Y, %H:%M:%S')}</p>"
     
     if person_type == 'Employee':

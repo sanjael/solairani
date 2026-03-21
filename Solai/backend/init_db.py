@@ -1,10 +1,11 @@
+import os
 import pymysql
 
 try:
     connection = pymysql.connect(
-        host='localhost',
-        user='root',
-        password='san@2005'
+        host=os.environ.get('DB_HOST', 'localhost'),
+        user=os.environ.get('DB_USER', 'root'),
+        password=os.environ.get('DB_PASSWORD', '')
     )
     cursor = connection.cursor()
     cursor.execute("CREATE DATABASE IF NOT EXISTS scrapeasy")
