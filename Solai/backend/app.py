@@ -683,8 +683,11 @@ def email_report():
         return jsonify({"error": "Failed to send email. Check backend logs and credentials."}), 500
 
 # ─── Create tables & run ─────────────────────────────────────────────────────
-with app.app_context():
-    db.create_all()
+try:
+    with app.app_context():
+        db.create_all()
+except Exception as e:
+    print(f"Warning: Could not create tables: {e}")
 
 if __name__ == '__main__':
     port = int(os.environ.get('PORT', 5000))
