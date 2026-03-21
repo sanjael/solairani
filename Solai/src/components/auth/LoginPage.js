@@ -34,7 +34,12 @@ const LoginPage = () => {
         setForm(f => ({ ...f, password: '', confirmPassword: '' }));
       }
     } catch (err) {
-      const msg = err.response?.data?.error || 'Something went wrong. Please try again.';
+      let msg = 'Something went wrong. Please try again.';
+      if (err.response?.data?.error) {
+        msg = err.response.data.error;
+      } else if (err.code === 'ERR_NETWORK' || err.message === 'Network Error') {
+        msg = 'Cannot connect to server. Please check your internet connection.';
+      }
       setError(msg);
     } finally {
       setLoading(false);
