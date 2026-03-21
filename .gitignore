@@ -5,3 +5,7 @@ build/
 .env.production
 *.log
 .DS_Store
+Solai/backend/venv/
+__pycache__/
+*.pyc
+*.pyo
