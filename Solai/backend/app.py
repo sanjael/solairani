@@ -16,8 +16,8 @@ from email.mime.multipart import MIMEMultipart
 app = Flask(__name__)
 
 # ─── CORS Configuration ─────────────────────────────────────
-FRONTEND_URL = os.environ.get('FRONTEND_URL', 'http://localhost:3000')
-CORS(app, resources={r"/api/*": {"origins": [FRONTEND_URL, "http://localhost:3000"]}})
+FRONTEND_URL = os.environ.get('FRONTEND_URL', 'https://solairani.vercel.app')
+CORS(app, resources={r"/api/*": {"origins": [FRONTEND_URL, "https://solairani.vercel.app", "http://localhost:3000"]}})
 
 # ─── Database Configuration ─────────────────────────────────
 # Uses DATABASE_URL environment variable in production (Railway will set this automatically).
