@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: solairani-backend
+    runtime: python
+    rootDir: Solai/backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app
+    envVars:
+      - key: SECRET_KEY
+        generateValue: true
+      - key: FRONTEND_URL
+        value: https://solairani.vercel.app
