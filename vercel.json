@@ -1,5 +1,5 @@
 {
-  "buildCommand": "npm run build",
+  "buildCommand": "cd Solai && npm run build",
   "outputDirectory": "Solai/build",
   "installCommand": "cd Solai && npm install",
   "framework": "create-react-app",
