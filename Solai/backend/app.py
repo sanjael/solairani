@@ -31,7 +31,8 @@ DATABASE_URL = os.environ.get('DATABASE_URL')
 if not DATABASE_URL:
     # Local dev only — never commit real credentials
     raise Exception("❌ DATABASE_URL not set. Please configure it in Render.")
-app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
+    app.config['SQLALCHEMY_DATABASE_URI'] = DATABASE_URL
+    app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
 # Secret key — must be set via environment variable in production
 app.config['SECRET_KEY'] = os.environ.get('SECRET_KEY', 'dev-only-change-in-production')
 
