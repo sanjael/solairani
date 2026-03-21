@@ -1,6 +1,8 @@
 import os
 import uuid
 import hashlib
+from dotenv import load_dotenv
+load_dotenv()
 from flask import Flask, jsonify, request, make_response
 from flask_cors import CORS
 from flask_sqlalchemy import SQLAlchemy

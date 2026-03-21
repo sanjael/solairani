@@ -242,7 +242,7 @@ const FinanceMain = () => {
         <button className={`btn ${view === 'labour' ? 'btn-primary' : ''}`} style={{ backgroundColor: view !== 'labour' ? '#e2e8f0' : '', color: view !== 'labour' ? '#475569' : '' }} onClick={() => setView('labour')}>Labours</button>
       </div>
 
-      <div style={{ display: 'grid', gridTemplateColumns: '1fr 2fr', gap: '24px' }}>
+      <div style={{ display: 'grid', gridTemplateColumns: 'clamp(280px, 35%, 400px) 1fr', gap: '24px' }}>
         <div className="card">
           <h3>Add New {view.charAt(0).toUpperCase() + view.slice(1)}</h3>
           <form onSubmit={handleSubmit}>

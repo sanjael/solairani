@@ -38,6 +38,15 @@ const Sidebar = () => {
             <span>{item.name}</span>
           </NavLink>
         ))}
+        {/* Mobile-only logout button inside nav */}
+        <button
+          onClick={logout}
+          className="nav-item"
+          style={{ border: 'none', background: 'rgba(239,68,68,0.15)', color: '#fca5a5', cursor: 'pointer', fontFamily: 'inherit', fontWeight: 600 }}
+        >
+          <LogOut size={20} />
+          <span>Logout</span>
+        </button>
       </div>
 
       {/* User info + logout at the bottom */}
