@@ -22,8 +22,7 @@ def home():
 
 # ─── CORS Configuration ─────────────────────────────────────
 FRONTEND_URL = os.environ.get('FRONTEND_URL', 'https://solairani.vercel.app')
-CORS(app, resources={r"/api/*": {"origins": [FRONTEND_URL, "https://solairani.vercel.app", "http://localhost:3000"]}})
-
+CORS(app, resources={r"/*": {"origins": "*"}}, supports_credentials=True)
 # ─── Database Configuration ─────────────────────────────────
 # Uses DATABASE_URL environment variable in production (Railway will set this automatically).
 # Falls back to local MySQL for development.
